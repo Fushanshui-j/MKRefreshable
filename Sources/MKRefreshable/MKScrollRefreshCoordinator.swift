@@ -1,6 +1,6 @@
 //
-//  ScrollRefreshCoordinator.swift
-//  Refreshable
+//  MKScrollRefreshCoordinator.swift
+//  MKRefreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -9,9 +9,9 @@ import UIKit
 import MJRefresh
 import Combine
 
-// ScrollRefreshCoordinator：安装控件，管理一次刷新的开始与结束
+// MKScrollRefreshCoordinator：安装控件，管理一次刷新的开始与结束
 @MainActor
-public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollRefreshable {
+public final class MKScrollRefreshCoordinator: NSObject, ObservableObject, MKScrollRefreshable {
 
     private enum RefreshKind: Equatable {
         case header
@@ -27,7 +27,7 @@ public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollR
     @Published public private(set) var headerSpace: CGFloat = 0
     @Published public private(set) var footerSpace: CGFloat = 0
 
-    private var configuration = ScrollRefreshConfiguration()
+    private var configuration = MKScrollRefreshConfiguration()
 
     private var currentRefresh: CurrentRefresh?
 
@@ -73,7 +73,7 @@ public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollR
     }
 
     // MARK: 更新刷新控件
-    public func update(_ configuration: ScrollRefreshConfiguration) {
+    public func update(_ configuration: MKScrollRefreshConfiguration) {
         self.configuration = configuration
 
         guard let scrollView else {
@@ -257,7 +257,7 @@ public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollR
     // MARK: 开始刷新
     private func startRefresh(
         _ kind: RefreshKind,
-        action: ScrollRefreshConfiguration.Action?
+        action: MKScrollRefreshConfiguration.Action?
     ) {
         guard let component = refreshView(for: kind) else {
             return
@@ -279,7 +279,7 @@ public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollR
             headerSpace = component.bounds.height
         }
 
-        let completion: ScrollRefreshConfiguration.Completion = { [weak self] in
+        let completion: MKScrollRefreshConfiguration.Completion = { [weak self] in
             DispatchQueue.main.async { [weak self] in
                 self?.endRefresh(id: id)
             }
@@ -369,7 +369,7 @@ public final class ScrollRefreshCoordinator: NSObject, ObservableObject, ScrollR
         // 空状态时，刷新头可能原本被隐藏。
         header.isHidden = false
 
-        // 调用 ScrollRefreshable 中已有的方法。
+        // 调用 MKScrollRefreshable 中已有的方法。
         beginHeaderRefreshing(scrollView)
 
         return true

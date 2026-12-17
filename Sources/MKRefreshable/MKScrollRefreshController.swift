@@ -1,6 +1,6 @@
 //
-//  ScrollRefreshController.swift
-//  Refreshable
+//  MKScrollRefreshController.swift
+//  MKRefreshable
 //
 //  Created by Fushanshui on 11/27/26.
 //
@@ -8,12 +8,12 @@
 
 import Foundation
 
-// ScrollRefreshController: 命令入口：页面主动开始刷新
+// MKScrollRefreshController: 命令入口：页面主动开始刷新
 @MainActor
-public final class ScrollRefreshController {
+public final class MKScrollRefreshController {
     public init() {}
 
-    weak var coordinator: ScrollRefreshCoordinator?
+    weak var coordinator: MKScrollRefreshCoordinator?
 
     @discardableResult
     public func beginHeaderRefreshing() -> Bool {

@@ -1,6 +1,6 @@
 //
-//  ScrollRefreshModifier.swift
-//  Refreshable
+//  MKScrollRefreshModifier.swift
+//  MKRefreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -15,14 +15,14 @@ import SwiftUIIntrospect
 @_spi(Advanced) import SwiftUIIntrospect
 #endif
 
-// ScrollRefreshModifier：保存 Coordinator、取得 UIScrollView、传入最新配置
+// MKScrollRefreshModifier：保存 Coordinator、取得 UIScrollView、传入最新配置
 @MainActor
-struct ScrollRefreshModifier: ViewModifier {
-    let configuration: ScrollRefreshConfiguration
+struct MKScrollRefreshModifier: ViewModifier {
+    let configuration: MKScrollRefreshConfiguration
 
-    let controller: ScrollRefreshController?
+    let controller: MKScrollRefreshController?
 
-    @StateObject private var coordinator = ScrollRefreshCoordinator()
+    @StateObject private var coordinator = MKScrollRefreshCoordinator()
 
     func body(content: Content) -> some View {
         refreshContent(content)
@@ -83,14 +83,14 @@ extension View {
     /// - Returns: some View
     @MainActor
     public func scrollRefresh(
-        controller: ScrollRefreshController? = nil,
-        header: ScrollRefreshConfiguration.Header? = nil,
-        footer: ScrollRefreshConfiguration.Footer? = nil,
+        controller: MKScrollRefreshController? = nil,
+        header: MKScrollRefreshConfiguration.Header? = nil,
+        footer: MKScrollRefreshConfiguration.Footer? = nil,
         hasMore: Bool = true
     ) -> some View {
         modifier(
-            ScrollRefreshModifier(
-                configuration: ScrollRefreshConfiguration(
+            MKScrollRefreshModifier(
+                configuration: MKScrollRefreshConfiguration(
                     header: header,
                     footer: footer,
                     hasMore: hasMore

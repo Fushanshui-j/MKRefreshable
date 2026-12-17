@@ -1,15 +1,15 @@
-# Refreshable
+# MKRefreshable
 
 为 UIKit 和 SwiftUI 提供 MJRefresh 刷新与分页接口。支持 iOS 16+，使用 Swift 6.2 或更高版本的工具链。
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [RefreshableExample.xcodeproj](Example/RefreshableExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/RefreshableExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [MKRefreshableExample.xcodeproj](Example/MKRefreshableExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKRefreshableExample.swift) 中查看完整实现。
 
 使用顶部分段切换 UIKit 和 SwiftUI。两套列表从 16 条开始，每次追加 10 条，到 36 条停止。下拉或点击主动刷新可以重新开始。下图分别为 UIKit 加载到底和 SwiftUI 刷新后的状态。
 
-<img src="Docs/Refreshable1.jpg" width="275" alt="Refreshable 示例">
-<img src="Docs/Refreshable2.jpg" width="275" alt="Refreshable 另一种显示状态">
+<img src="Docs/MKRefreshable1.jpg" width="275" alt="MKRefreshable 示例">
+<img src="Docs/MKRefreshable2.jpg" width="275" alt="MKRefreshable 另一种显示状态">
 
 ## 案例演练 · 同一组数据分别验证 UIKit 和 SwiftUI
 
@@ -35,33 +35,33 @@
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/Refreshable.git`，选择分支 `master`，将 `Refreshable` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKRefreshable.git`，选择分支 `master`，将 `MKRefreshable` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/Refreshable.git", branch: "master")
+.package(url: "https://github.com/Fushanshui-j/MKRefreshable.git", branch: "master")
 
 // target.dependencies
-.product(name: "Refreshable", package: "Refreshable")
+.product(name: "MKRefreshable", package: "MKRefreshable")
 ```
 
 ### CocoaPods
 
 ```ruby
-pod 'Refreshable', :git => 'https://github.com/Fushanshui-j/Refreshable.git', :branch => 'master'
+pod 'MKRefreshable', :git => 'https://github.com/Fushanshui-j/MKRefreshable.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
 
 ## UIKit
 
-让控制器遵守 `ScrollRefreshable`，在 `viewDidLoad()` 中安装控件。默认页脚隐藏，列表有数据时传 `isVisible: true`。
+让控制器遵守 `MKScrollRefreshable`，在 `viewDidLoad()` 中安装控件。默认页脚隐藏，列表有数据时传 `isVisible: true`。
 
 ```swift
 import UIKit
-import Refreshable
+import MKRefreshable
 
-final class ListController: UITableViewController, ScrollRefreshable {
+final class ListController: UITableViewController, MKScrollRefreshable {
     private var count = 16
 
     override func viewDidLoad() {
@@ -102,11 +102,11 @@ final class ListController: UITableViewController, ScrollRefreshable {
 
 ```swift
 import SwiftUI
-import Refreshable
+import MKRefreshable
 
 struct FeedView: View {
     @State private var count = 16
-    @State private var controller = ScrollRefreshController()
+    @State private var controller = MKScrollRefreshController()
 
     var body: some View {
         VStack {
@@ -138,7 +138,7 @@ struct FeedView: View {
 - 在请求完成并更新数据后调用一次 `finish()`。示例用 `defer` 统一结束，切换上方分段会重新创建页面。
 - 省略 `header` 或 `footer` 可以单独使用一端。`isVisible` 控制是否显示，`hasMore` 表示是否还有下一页。
 - 主动刷新需等待滚动视图完成绑定。控制器返回 `false` 表示本次没有启动刷新。
-- 自定义样式时创建 `ScrollRefreshConfiguration.Header` 或 `Footer`，传入稳定的 `styleID`、`makeView` 和 `action`。更换控件类型时同步更换标识。
+- 自定义样式时创建 `MKScrollRefreshConfiguration.Header` 或 `Footer`，传入稳定的 `styleID`、`makeView` 和 `action`。更换控件类型时同步更换标识。
 
 ## 作者与许可
 

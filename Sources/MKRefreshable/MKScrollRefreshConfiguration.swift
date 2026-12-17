@@ -1,6 +1,6 @@
 //
-//  ScrollRefreshConfiguration.swift
-//  Refreshable
+//  MKScrollRefreshConfiguration.swift
+//  MKRefreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -9,9 +9,9 @@
 import UIKit
 import MJRefresh
 
-// ScrollRefreshConfiguration: 需要什么控件、什么时候显示、执行什么加载方法
+// MKScrollRefreshConfiguration: 需要什么控件、什么时候显示、执行什么加载方法
 @MainActor
-public struct ScrollRefreshConfiguration {
+public struct MKScrollRefreshConfiguration {
 
     /// 通知刷新封装：本次加载结束了。
     public typealias Completion = () -> Void
@@ -43,7 +43,7 @@ public struct ScrollRefreshConfiguration {
                 styleID: "normal",
                 isVisible: isVisible,
                 makeView: {
-                    ScrollRefreshStyle.makeNormalHeader()
+                    MKScrollRefreshStyle.makeNormalHeader()
                 },
                 action: action
             )
@@ -74,7 +74,7 @@ public struct ScrollRefreshConfiguration {
                 styleID: "autoNormal",
                 isVisible: isVisible,
                 makeView: {
-                    ScrollRefreshStyle.makeAutoNormalFooter()
+                    MKScrollRefreshStyle.makeAutoNormalFooter()
                 },
                 action: action
             )

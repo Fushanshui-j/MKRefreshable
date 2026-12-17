@@ -1,7 +1,7 @@
 //  Created by Fushanshui
 
 import UIKit
-import Refreshable
+import MKRefreshable
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -39,7 +39,7 @@ final class DemoController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Refreshable"
+        title = "MKRefreshable"
         view.backgroundColor = .systemGroupedBackground
         tabs.selectedSegmentIndex = 0
         tabs.translatesAutoresizingMaskIntoConstraints = false
@@ -88,7 +88,7 @@ private enum Feed {
     static func next(_ current: Int) -> Int { min(current + 10, limit) }
 }
 
-final class UIKitList: UIViewController, UITableViewDataSource, ScrollRefreshable {
+final class UIKitList: UIViewController, UITableViewDataSource, MKScrollRefreshable {
     private let table = UITableView(frame: .zero, style: .plain)
     private let status = UILabel()
     private var count = Feed.size
@@ -164,7 +164,7 @@ final class UIKitList: UIViewController, UITableViewDataSource, ScrollRefreshabl
 
 struct SwiftList: View {
     @State private var count = Feed.size
-    @State private var controller = ScrollRefreshController()
+    @State private var controller = MKScrollRefreshController()
     @State private var message: String?
 
     var body: some View {
