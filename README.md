@@ -11,6 +11,26 @@
 <img src="Docs/Refreshable1.jpg" width="275" alt="Refreshable 示例">
 <img src="Docs/Refreshable2.jpg" width="275" alt="Refreshable 另一种显示状态">
 
+## 案例演练 · 同一组数据分别验证 UIKit 和 SwiftUI
+
+先在 UIKit 分段完成以下操作，再切换 SwiftUI 重复一次。切换分段会重新创建页面，请分别观察各自的计数。
+
+| 操作 | 预期条数 | 需要确认的行为 |
+| --- | --- | --- |
+| 打开列表 | 16 | 有数据，可继续加载 |
+| 第一次滑到底部 | 26 | 前 16 条保留，新内容追加到末尾 |
+| 再次滑到底部 | 36 | 页脚进入没有更多数据的状态 |
+| 继续上拉 | 36 | 不再追加数据 |
+| 回到顶部下拉，或点「主动刷新」 | 16 | 第一页替换旧数据，恢复分页 |
+| 再次滑到底部 | 26 | 刷新后可以再次加载 |
+
+### 接入真实接口时怎么处理
+
+- 首次加载显示骨架时，先隐藏刷新控件。请求完成后按产品需求决定是否允许下拉，空列表通常隐藏页脚。
+- 刷新成功替换数据，分页成功追加数据。根据接口返回的 `hasNext` 更新是否还有下一页，示例中的 36 仅用于模拟最后一页。
+- 请求失败时保留已有数据和原分页位置，并结束当前动画。SwiftUI 的 `finish()` 放在异步请求完成路径上，每次调用一次。在发起请求后立即调用会让动画提前结束。
+- 空状态按钮如果需要调用 `beginHeaderRefreshing()`，页面中必须仍有已绑定的滚动视图和可用的刷新头。空状态完全替换了列表时，按钮可直接调用第一页加载逻辑。
+
 ## 集成
 
 ### Swift Package Manager
@@ -50,6 +70,17 @@ final class ListController: UITableViewController, ScrollRefreshable {
         addFooterRefresh(in: tableView, isVisible: true)
     }
 
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        count
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "row")
+            ?? UITableViewCell(style: .default, reuseIdentifier: "row")
+        cell.textLabel?.text = "第 \(indexPath.row + 1) 条"
+        return cell
+    }
+
     func loadData() {
         count = 16
         tableView.reloadData()
@@ -65,7 +96,7 @@ final class ListController: UITableViewController, ScrollRefreshable {
 }
 ```
 
-上面只展示刷新接口，表格数据源与异步加载见完整示例。请求结束后再调用结束方法，失败时也要结束动画。主动触发使用 `beginHeaderRefreshing(tableView)`、`beginFooterRefreshing(tableView)`。单向刷新只安装需要的一端。自定义控件通过 `makeHeader`、`makeFooter` 闭包创建。
+以上用同步修改条数演示数据源更新。异步加载见完整示例。请求结束后再调用结束方法，失败时也要结束动画。主动触发使用 `beginHeaderRefreshing(tableView)`、`beginFooterRefreshing(tableView)`。单向刷新只安装需要的一端。自定义控件通过 `makeHeader`、`makeFooter` 闭包创建。
 
 ## SwiftUI
 
