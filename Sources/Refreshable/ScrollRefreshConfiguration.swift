@@ -1,6 +1,6 @@
 //
-//  MKScrollRefreshConfiguration.swift
-//  MKRefreshable
+//  ScrollRefreshConfiguration.swift
+//  Refreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -9,9 +9,9 @@
 import UIKit
 import MJRefresh
 
-// MKScrollRefreshConfiguration: 需要什么控件、什么时候显示、执行什么加载方法
+// ScrollRefreshConfiguration: 需要什么控件、什么时候显示、执行什么加载方法
 @MainActor
-public struct MKScrollRefreshConfiguration {
+public struct ScrollRefreshConfiguration {
 
     /// 通知刷新封装：本次加载结束了。
     public typealias Completion = () -> Void
@@ -20,7 +20,7 @@ public struct MKScrollRefreshConfiguration {
     public typealias Action = @MainActor (@escaping Completion) -> Void
 
     @MainActor
-    public struct MKHeader {
+    public struct Header {
         public init(styleID: String, isVisible: Bool = true,
                     makeView: @escaping @MainActor () -> MJRefreshHeader,
                     action: @escaping Action) {
@@ -43,7 +43,7 @@ public struct MKScrollRefreshConfiguration {
                 styleID: "normal",
                 isVisible: isVisible,
                 makeView: {
-                    MKScrollRefreshStyle.makeNormalHeader()
+                    ScrollRefreshStyle.makeNormalHeader()
                 },
                 action: action
             )
@@ -51,7 +51,7 @@ public struct MKScrollRefreshConfiguration {
     }
 
     @MainActor
-    public struct MKFooter {
+    public struct Footer {
         public init(styleID: String, isVisible: Bool = true,
                     makeView: @escaping @MainActor () -> MJRefreshFooter,
                     action: @escaping Action) {
@@ -74,20 +74,20 @@ public struct MKScrollRefreshConfiguration {
                 styleID: "autoNormal",
                 isVisible: isVisible,
                 makeView: {
-                    MKScrollRefreshStyle.makeAutoNormalFooter()
+                    ScrollRefreshStyle.makeAutoNormalFooter()
                 },
                 action: action
             )
         }
     }
 
-    public init(header: MKHeader? = nil, footer: MKFooter? = nil, hasMore: Bool = true) {
+    public init(header: Header? = nil, footer: Footer? = nil, hasMore: Bool = true) {
         self.header = header
         self.footer = footer
         self.hasMore = hasMore
     }
 
-    public var header: MKHeader? = nil
-    public var footer: MKFooter? = nil
+    public var header: Header? = nil
+    public var footer: Footer? = nil
     public var hasMore: Bool = true
 }

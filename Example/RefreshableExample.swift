@@ -1,27 +1,27 @@
 //  Created by Fushanshui
 
 import UIKit
-import MKRefreshable
+import Refreshable
 
 @main
-final class MKAppDelegate: UIResponder, UIApplicationDelegate {
+final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
-        configuration.delegateClass = MKSceneDelegate.self
+        configuration.delegateClass = SceneDelegate.self
         return configuration
     }
 }
 
-final class MKSceneDelegate: UIResponder, UIWindowSceneDelegate {
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
-        let navigation = UINavigationController(rootViewController: MKDemoController())
+        let navigation = UINavigationController(rootViewController: DemoController())
         navigation.view.tintColor = .systemIndigo
         window.rootViewController = navigation
         window.makeKeyAndVisible()
@@ -33,13 +33,13 @@ import SwiftUI
 import MJRefresh
 
 /// 一个 UIKit 入口，两个页面各自维护独立的分页状态。
-final class MKDemoController: UIViewController {
+final class DemoController: UIViewController {
     private let tabs = UISegmentedControl(items: ["UIKit", "SwiftUI"])
     private var page: UIViewController?
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "MKRefreshable"
+        title = "Refreshable"
         view.backgroundColor = .systemGroupedBackground
         tabs.selectedSegmentIndex = 0
         tabs.translatesAutoresizingMaskIntoConstraints = false
@@ -58,7 +58,7 @@ final class MKDemoController: UIViewController {
         page?.view.removeFromSuperview()
         page?.removeFromParent()
         let next: UIViewController = tabs.selectedSegmentIndex == 0
-            ? MKUIKitList() : UIHostingController(rootView: MKSwiftList())
+            ? UIKitList() : UIHostingController(rootView: SwiftList())
         page = next
         addChild(next)
         let content = next.view!
@@ -74,7 +74,7 @@ final class MKDemoController: UIViewController {
     }
 }
 
-private enum MKFeed {
+private enum Feed {
     static let size = 16
     static let limit = 36
     static let topics = ["城市漫步", "海岸日记", "手作器物", "山野旅行", "光影练习", "植物图鉴"]
@@ -88,10 +88,10 @@ private enum MKFeed {
     static func next(_ current: Int) -> Int { min(current + 10, limit) }
 }
 
-final class MKUIKitList: UIViewController, UITableViewDataSource, MKScrollRefreshable {
+final class UIKitList: UIViewController, UITableViewDataSource, ScrollRefreshable {
     private let table = UITableView(frame: .zero, style: .plain)
     private let status = UILabel()
-    private var count = MKFeed.size
+    private var count = Feed.size
     private var busy = false
 
     override func viewDidLoad() {
@@ -123,7 +123,7 @@ final class MKUIKitList: UIViewController, UITableViewDataSource, MKScrollRefres
         showCount()
     }
 
-    private func showCount() { status.text = "UIKit  ·  \(count) / \(MKFeed.limit) 条" }
+    private func showCount() { status.text = "UIKit  ·  \(count) / \(Feed.limit) 条" }
 
     func loadData() { request(first: true) }
     func loadMoreData() { request(first: false) }
@@ -138,10 +138,10 @@ final class MKUIKitList: UIViewController, UITableViewDataSource, MKScrollRefres
         status.text = first ? "UIKit  ·  正在刷新" : "UIKit  ·  加载下一页"
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.5))
-            count = first ? MKFeed.size : MKFeed.next(count)
+            count = first ? Feed.size : Feed.next(count)
             table.reloadData()
             if first { endHeaderRefreshing(table) }
-            endFooterRefreshing(table, hasMore: count < MKFeed.limit)
+            endFooterRefreshing(table, hasMore: count < Feed.limit)
             showCount()
             busy = false
         }
@@ -152,25 +152,25 @@ final class MKUIKitList: UIViewController, UITableViewDataSource, MKScrollRefres
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "row", for: indexPath)
         let i = indexPath.row
-        let k = i % MKFeed.icons.count
+        let k = i % Feed.icons.count
         var item = cell.defaultContentConfiguration()
-        item.text = MKFeed.name(i)
-        item.image = UIImage(systemName: MKFeed.icons[k])
-        item.imageProperties.tintColor = MKFeed.colors[k]
+        item.text = Feed.name(i)
+        item.image = UIImage(systemName: Feed.icons[k])
+        item.imageProperties.tintColor = Feed.colors[k]
         cell.contentConfiguration = item
         return cell
     }
 }
 
-struct MKSwiftList: View {
-    @State private var count = MKFeed.size
-    @State private var controller = MKScrollRefreshController()
+struct SwiftList: View {
+    @State private var count = Feed.size
+    @State private var controller = ScrollRefreshController()
     @State private var message: String?
 
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                Text(message ?? "SwiftUI  ·  \(count) / \(MKFeed.limit) 条")
+                Text(message ?? "SwiftUI  ·  \(count) / \(Feed.limit) 条")
                     .font(.subheadline).foregroundStyle(.secondary)
                 Spacer()
                 Button("主动刷新") { controller.beginHeaderRefreshing() }
@@ -182,12 +182,12 @@ struct MKSwiftList: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     ForEach(0..<count, id: \.self) { i in
-                        let k = i % MKFeed.icons.count
+                        let k = i % Feed.icons.count
                         HStack(spacing: 14) {
-                            Image(systemName: MKFeed.icons[k])
-                                .foregroundStyle(Color(uiColor: MKFeed.colors[k]))
+                            Image(systemName: Feed.icons[k])
+                                .foregroundStyle(Color(uiColor: Feed.colors[k]))
                                 .frame(width: 28)
-                            Text(MKFeed.name(i))
+                            Text(Feed.name(i))
                             Spacer()
                         }
                         .padding(.horizontal, 18)
@@ -201,7 +201,7 @@ struct MKSwiftList: View {
                 controller: controller,
                 header: .normal { finish in request(first: true, finish: finish) },
                 footer: .autoNormal { finish in request(first: false, finish: finish) },
-                hasMore: count < MKFeed.limit
+                hasMore: count < Feed.limit
             )
         }
         .background(Color(uiColor: .systemGroupedBackground))
@@ -212,7 +212,7 @@ struct MKSwiftList: View {
         Task { @MainActor in
             defer { message = nil; finish() }
             try? await Task.sleep(for: .seconds(1.5))
-            count = first ? MKFeed.size : MKFeed.next(count)
+            count = first ? Feed.size : Feed.next(count)
         }
     }
 }

@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "FF0CE9ABFBC292999FDDA61E"
-               BuildableName = "MKRefreshableExample.app"
-               BlueprintName = "MKRefreshableExample"
-               ReferencedContainer = "container:MKRefreshableExample.xcodeproj">
+               BuildableName = "RefreshableExample.app"
+               BlueprintName = "RefreshableExample"
+               ReferencedContainer = "container:RefreshableExample.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -31,9 +31,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FF0CE9ABFBC292999FDDA61E"
-            BuildableName = "MKRefreshableExample.app"
-            BlueprintName = "MKRefreshableExample"
-            ReferencedContainer = "container:MKRefreshableExample.xcodeproj">
+            BuildableName = "RefreshableExample.app"
+            BlueprintName = "RefreshableExample"
+            ReferencedContainer = "container:RefreshableExample.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -54,9 +54,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FF0CE9ABFBC292999FDDA61E"
-            BuildableName = "MKRefreshableExample.app"
-            BlueprintName = "MKRefreshableExample"
-            ReferencedContainer = "container:MKRefreshableExample.xcodeproj">
+            BuildableName = "RefreshableExample.app"
+            BlueprintName = "RefreshableExample"
+            ReferencedContainer = "container:RefreshableExample.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FF0CE9ABFBC292999FDDA61E"
-            BuildableName = "MKRefreshableExample.app"
-            BlueprintName = "MKRefreshableExample"
-            ReferencedContainer = "container:MKRefreshableExample.xcodeproj">
+            BuildableName = "RefreshableExample.app"
+            BlueprintName = "RefreshableExample"
+            ReferencedContainer = "container:RefreshableExample.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

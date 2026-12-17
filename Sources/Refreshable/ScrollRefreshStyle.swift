@@ -1,6 +1,6 @@
 //
-//  MKScrollRefreshStyle.swift
-//  MKRefreshable
+//  ScrollRefreshStyle.swift
+//  Refreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -10,7 +10,7 @@ import UIKit
 import MJRefresh
 
 @MainActor
-public enum MKScrollRefreshStyle {
+public enum ScrollRefreshStyle {
 
     /// 创建普通下拉刷新头部。
     public static func makeNormalHeader() -> MJRefreshHeader {

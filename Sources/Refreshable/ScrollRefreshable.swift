@@ -1,6 +1,6 @@
 //
-//  MKScrollRefreshable.swift
-//  MKRefreshable
+//  ScrollRefreshable.swift
+//  Refreshable
 //
 //  Created by Fushanshui on 11/26/26.
 //
@@ -9,7 +9,7 @@ import UIKit
 import MJRefresh
 
 @MainActor
-@objc public protocol MKScrollRefreshable: AnyObject {
+@objc public protocol ScrollRefreshable: AnyObject {
     /// 下拉刷新。
     @objc optional func loadData()
 
@@ -18,13 +18,13 @@ import MJRefresh
 }
 
 @MainActor
-public extension MKScrollRefreshable {
+public extension ScrollRefreshable {
 
     func addHeaderRefresh(
         in scrollView: UIScrollView,
         isVisible: Bool = true,
         makeHeader: @MainActor () -> MJRefreshHeader = {
-            MKScrollRefreshStyle.makeNormalHeader()
+            ScrollRefreshStyle.makeNormalHeader()
         }
     ) {
         let header = makeHeader()
@@ -50,7 +50,7 @@ public extension MKScrollRefreshable {
         in scrollView: UIScrollView,
         isVisible: Bool = false,
         makeFooter: @MainActor () -> MJRefreshFooter = {
-            MKScrollRefreshStyle.makeAutoNormalFooter()
+            ScrollRefreshStyle.makeAutoNormalFooter()
         }
     ) {
         let footer = makeFooter()
