@@ -15,11 +15,11 @@
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/Refreshable.git`，选择分支 `main`，将 `Refreshable` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/Refreshable.git`，选择分支 `master`，将 `Refreshable` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/Refreshable.git", branch: "main")
+.package(url: "https://github.com/Fushanshui-j/Refreshable.git", branch: "master")
 
 // target.dependencies
 .product(name: "Refreshable", package: "Refreshable")
@@ -28,7 +28,7 @@
 ### CocoaPods
 
 ```ruby
-pod 'Refreshable', :git => 'https://github.com/Fushanshui-j/Refreshable.git', :branch => 'main'
+pod 'Refreshable', :git => 'https://github.com/Fushanshui-j/Refreshable.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
