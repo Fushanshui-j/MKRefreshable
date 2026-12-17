@@ -4,7 +4,7 @@
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [RefreshableExample.xcodeproj](Example/RefreshableExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/RefreshableExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [RefreshableExample.xcodeproj](Example/RefreshableExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/RefreshableExample.swift) 中查看完整实现。
 
 使用顶部分段切换 UIKit 和 SwiftUI。两套列表从 16 条开始，每次追加 10 条，到 36 条停止。下拉或点击主动刷新可以重新开始。下图分别为 UIKit 加载到底和 SwiftUI 刷新后的状态。
 
