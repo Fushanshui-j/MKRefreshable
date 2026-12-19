@@ -13,8 +13,8 @@ import MJRefresh
 @MainActor
 public struct MKScrollRefreshConfiguration {
 
-    /// 通知刷新封装：本次加载结束了。
-    public typealias Completion = () -> Void
+    /// 可从任意队列通知加载结束。协调器会回到主队列更新刷新控件。
+    public typealias Completion = @Sendable () -> Void
 
     /// 执行业务加载，并在结束时调用 completion。
     public typealias Action = @MainActor (@escaping Completion) -> Void

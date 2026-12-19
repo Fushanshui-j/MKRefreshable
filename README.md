@@ -135,7 +135,7 @@ struct FeedView: View {
 }
 ```
 
-- 在请求完成并更新数据后调用一次 `finish()`。示例用 `defer` 统一结束，切换上方分段会重新创建页面。
+- 在请求完成并更新数据后调用一次 `finish()`。完成闭包遵守 `@Sendable`，可以传入后台回调。协调器会回到主队列结束刷新，页面状态仍应在主执行器上更新。示例用 `defer` 统一结束，切换上方分段会重新创建页面。
 - 省略 `header` 或 `footer` 可以单独使用一端。`isVisible` 控制是否显示，`hasMore` 表示是否还有下一页。
 - 主动刷新需等待滚动视图完成绑定。控制器返回 `false` 表示本次没有启动刷新。
 - 自定义样式时创建 `MKScrollRefreshConfiguration.Header` 或 `Footer`，传入稳定的 `styleID`、`makeView` 和 `action`。更换控件类型时同步更换标识。
