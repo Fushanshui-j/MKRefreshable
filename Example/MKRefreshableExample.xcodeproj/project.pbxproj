@@ -7,13 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C11E10011AFB9204008FB001 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C11E10011AFB9204008FB101 /* Main.storyboard */; };
+		C11E10021AFB9204008FB002 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = C11E10021AFB9204008FB102 /* LaunchScreen.xib */; };
+		C11E10031AFB9204008FB003 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C11E10031AFB9204008FB103 /* Images.xcassets */; };
+		C11E00011AFB9204008FB801 /* MKRefreshableExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11E00011AFB9204008FB901 /* MKRefreshableExample.swift */; };
+		C11E00021AFB9204008FB802 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11E00021AFB9204008FB902 /* ViewController.swift */; };
 		201D5354A56E3BAE44E6A3BA /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA8AD01E66EF036D639178AF /* Foundation.framework */; };
 		D1A964DB2A2CD2C45385EAA4 /* MKRefreshable in Frameworks */ = {isa = PBXBuildFile; productRef = E27A336D2EA3CE5A1411D734 /* MKRefreshable */; };
-		E95B74FD45DFB31A7ED41283 /* MKRefreshableExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A7F0A03FA1D6995D09997F /* MKRefreshableExample.swift */; };
+		E95B74FD45DFB31A7ED41283 /* MKRefreshableAppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A7F0A03FA1D6995D09997F /* MKRefreshableAppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		51A7F0A03FA1D6995D09997F /* MKRefreshableExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKRefreshableExample.swift; sourceTree = "<group>"; };
+		C11E10011AFB9204008FB101 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Main.storyboard; path = MKRefreshable/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		C11E10021AFB9204008FB102 /* LaunchScreen.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = LaunchScreen.xib; path = MKRefreshable/Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
+		C11E10031AFB9204008FB103 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = MKRefreshable/Images.xcassets; sourceTree = "<group>"; };
+		C11E00011AFB9204008FB901 /* MKRefreshableExample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MKRefreshableExample.swift; path = MKRefreshable/MKRefreshableExample.swift; sourceTree = "<group>"; };
+		C11E00021AFB9204008FB902 /* ViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ViewController.swift; path = MKRefreshable/ViewController.swift; sourceTree = "<group>"; };
+		51A7F0A03FA1D6995D09997F /* MKRefreshableAppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MKRefreshable/AppDelegate.swift; sourceTree = "<group>"; };
 		CA8AD01E66EF036D639178AF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		DC7DB752B4BAD684C4FAADD2 /* MKRefreshableExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKRefreshableExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -44,7 +54,7 @@
 			children = (
 				6AE6BC099DD1AAF854294116 /* Products */,
 				BD844BDC971D7CB8BDB0E2E0 /* Frameworks */,
-				51A7F0A03FA1D6995D09997F /* MKRefreshableExample.swift */,
+				51A7F0A03FA1D6995D09997F /* MKRefreshableAppDelegate.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -124,6 +134,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C11E10011AFB9204008FB001 /* Main.storyboard in Resources */,
+				C11E10021AFB9204008FB002 /* LaunchScreen.xib in Resources */,
+				C11E10031AFB9204008FB003 /* Images.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -134,7 +147,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E95B74FD45DFB31A7ED41283 /* MKRefreshableExample.swift in Sources */,
+				E95B74FD45DFB31A7ED41283 /* MKRefreshableAppDelegate.swift in Sources */,
+				C11E00011AFB9204008FB801 /* MKRefreshableExample.swift in Sources */,
+				C11E00021AFB9204008FB802 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,9 +164,8 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MKRefreshable/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
@@ -285,9 +299,8 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MKRefreshable/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;

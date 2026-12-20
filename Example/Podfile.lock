@@ -1,0 +1,27 @@
+PODS:
+  - MJRefresh (3.7.9)
+  - MKRefreshable (1.0.0):
+    - MJRefresh (~> 3.7)
+    - SwiftUIIntrospect (~> 26.0)
+  - SwiftUIIntrospect (26.0.0)
+
+DEPENDENCIES:
+  - MKRefreshable (from `../`)
+
+SPEC REPOS:
+  trunk:
+    - MJRefresh
+    - SwiftUIIntrospect
+
+EXTERNAL SOURCES:
+  MKRefreshable:
+    :path: "../"
+
+SPEC CHECKSUMS:
+  MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
+  MKRefreshable: 6f59e59085771364989229090b8008025207966b
+  SwiftUIIntrospect: 74b21afe4589aa3979192844ac1cbba381712e61
+
+PODFILE CHECKSUM: 9c76d93d9572b179df19d04a74a678d981777f6f
+
+COCOAPODS: 1.17.0

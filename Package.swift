@@ -13,6 +13,6 @@ let package = Package(
         .target(name: "MKRefreshable", dependencies: [
             .product(name: "MJRefresh", package: "MJRefresh"),
             .product(name: "SwiftUIIntrospect", package: "swiftui-introspect")
-        ])
+        ], path: "MKRefreshable/Classes")
     ]
 )
